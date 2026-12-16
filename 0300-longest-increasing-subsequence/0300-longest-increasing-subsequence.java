@@ -1,23 +1,31 @@
-
 class Solution {
     public int lengthOfLIS(int[] nums) {
         int n = nums.length;
-        int[][] dp = new int[n + 1][n + 1];
+        int dp[][] = new int[n][n+1];
 
-        for (int i = n - 1; i >= 0; i--) {
-            for (int last = -1; last < n; last++) {
-                int notpick = dp[i + 1][last + 1];
-
-                int pick = 0;
-
-                if (last == -1 || nums[i] > nums[last]) {
-                    pick = 1 + dp[i + 1][i + 1];
-                }
-
-                dp[i][last + 1] = Math.max(pick, notpick);
-            }
+        for(int i = 0;i<n;i++){
+            Arrays.fill(dp[i],-1);
         }
 
-        return dp[0][0];
+
+        return Solve(-1,n-1,nums,dp);
+        
+    }
+    private int Solve(int last ,int i , int[] nums,int[][] dp) {
+        if(i < 0){
+            return 0;
+        }
+
+        if(dp[i][last+1] != -1){
+            return dp[i][last+1];
+        }
+        int pick = 0;
+        int not = 0;
+        if(last ==-1 || nums[last] > nums[i]){
+            pick = 1 + Solve(i,i-1,nums,dp);
+        }
+        not = 0 + Solve(last,i-1,nums,dp);
+
+        return dp[i][last+1] = Math.max(pick,not);
     }
 }
